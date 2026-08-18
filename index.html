@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilakRaya — Studio Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void-deep:#050403;
+    --surface:#161210;
+    --ember:#ff6a1f;
+    --ember-bright:#ffb020;
+    --ash:#ece2d4;
+    --ash-dim-solid:#9c8f82;
+    --line:#2c231c;
+  }
+  *{box-sizing:border-box;}
+  html{background:var(--void-deep);}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, #2a1206 0%, transparent 60%),
+      var(--void-deep);
+    color:var(--ash);
+    font-family:'Source Serif 4', serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:700px;margin:0 auto;padding:0 24px 90px;}
+
+
+  .hero{
+    padding:48px 0 36px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    margin-bottom:44px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--ember-bright);
+    margin:0 0 18px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"";
+    display:inline-block;
+    width:26px;
+    height:1px;
+    background:var(--ember-bright);
+    vertical-align:middle;
+    margin:0 10px;
+    opacity:0.6;
+  }
+  h1.title{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(40px, 9vw, 64px);
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    margin:0;
+    background:linear-gradient(180deg, #fff4e2 0%, var(--ember-bright) 55%, var(--ember) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1.02;
+  }
+  .studio-line{
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--ash-dim-solid);
+    text-transform:uppercase;
+  }
+
+  h2{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:24px;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--ash);
+    margin:0 0 20px;
+  }
+  h2 .hash{color:var(--ember);margin-right:10px;}
+  p{font-size:17px;color:var(--ash);margin:0 0 16px;}
+  section{margin-bottom:48px;}
+
+  /* name breakdown */
+  .name-break{
+    display:flex;
+    gap:14px;
+    margin:24px 0 8px;
+    flex-wrap:wrap;
+  }
+  .name-part{
+    flex:1 1 220px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:20px;
+  }
+  .name-part .word{
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    text-transform:uppercase;
+    color:var(--ember-bright);
+    margin:0 0 6px;
+  }
+  .name-part .def{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    color:var(--ash-dim-solid);
+    text-transform:uppercase;
+    margin:0;
+  }
+  .name-plus{
+    align-self:center;
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    color:var(--ash-dim-solid);
+    padding:0 2px;
+  }
+  .name-result{
+    margin-top:18px;
+    text-align:center;
+    font-size:16px;
+    color:#e8d9c6;
+    font-style:italic;
+  }
+
+  /* links / channels */
+  .links{display:flex;flex-direction:column;gap:10px;}
+  .link-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:14px 18px;
+    text-decoration:none;
+  }
+  .link-row:hover{border-color:var(--ember);}
+  .link-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ash);
+  }
+  .link-url{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ember-bright);
+    text-decoration:none;
+  }
+
+  /* games */
+  .game-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:22px 24px;
+    margin-bottom:16px;
+  }
+  .game-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .game-name{
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    text-transform:uppercase;
+    color:var(--ember-bright);
+    letter-spacing:0.01em;
+  }
+  .status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:3px 10px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .status.active{color:var(--ember-bright); border:1px solid var(--ember);}
+  .status.hiatus{color:#8a7f74; border:1px solid #4a3f36;}
+  .game-card p{font-size:15px;margin:0;color:#c9bcae;}
+  .game-card a{
+    color:var(--ember-bright);
+    text-decoration:underline;
+    text-decoration-color:#ff6a1f66;
+    text-underline-offset:3px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+  }
+
+  hr.div{border:none;border-top:1px solid var(--line);margin:48px 0;}
+
+  footer{
+    text-align:center;
+    margin-top:56px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--ash-dim-solid);
+    text-transform:uppercase;
+  }
+
+  @media (max-width:520px){
+    .wrap{padding:0 16px 70px;}
+    h1.title{font-size:42px;}
+    .link-row{flex-direction:column;align-items:flex-start;gap:4px;}
+  }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">Studio Profile</p>
+    <h1 class="title">SilakRaya</h1>
+    <p class="studio-line">Where Emotions Meet Aspiration</p>
+  </div>
+
+  <section>
+    <h2><span class="hash">#</span>Where the name comes from</h2>
+    <p>SilakRaya is built from two Tagalog words, fused into one:</p>
+    <div class="name-break">
+      <div class="name-part">
+        <p class="word">Silakbo</p>
+        <p class="def">outburst · surge · flash of emotion</p>
+      </div>
+      <div class="name-plus">+</div>
+      <div class="name-part">
+        <p class="word">Hiraya</p>
+        <p class="def">imagination · vision · dream</p>
+      </div>
+    </div>
+    <p class="name-result">Silakbo + Hiraya — the sudden surge of emotion that gives shape to imagination. Where a feeling breaks loose and becomes a dream worth building.</p>
+  </section>
+
+  <hr class="div">
+
+  <section>
+    <h2><span class="hash">#</span>Channels</h2>
+    <div class="links">
+      <a class="link-row" href="https://www.youtube.com/@SilakRayaPH" target="_blank" rel="noopener">
+        <span class="link-label">YouTube</span>
+        <span class="link-url">@SilakRayaPH</span>
+      </a>
+      <a class="link-row" href="https://github.com/SilakRaya" target="_blank" rel="noopener">
+        <span class="link-label">GitHub</span>
+        <span class="link-url">github.com/SilakRaya</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <section>
+    <h2><span class="hash">#</span>Games</h2>
+
+    <div class="game-card">
+      <div class="game-top">
+        <span class="game-name">Yupiel Madness</span>
+        <span class="status active">Game Jam</span>
+      </div>
+      <p>A 2D Adventure RPG built for Do You Wanna Jam 2026. Follow the devlogs for progress.</p>
+    </div>
+
+    <div class="game-card">
+      <div class="game-top">
+        <span class="game-name">Room207</span>
+        <span class="status hiatus">Production — Hiatus</span>
+      </div>
+      <p>Currently on hold. Source and progress live on <a href="https://github.com/SilakRaya/Room207" target="_blank" rel="noopener">github.com/SilakRaya/Room207</a></p>
+    </div>
+  </section>
+
+  <footer>SilakRaya — Studio Profile</footer>
+
+</div>
+</body>
+</html>
