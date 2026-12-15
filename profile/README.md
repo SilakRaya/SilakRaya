@@ -42,6 +42,7 @@ You control a Stickfigure trapped inside a mysterious digital world. With the gu
 | **x40Arcade** | [Manager, Artist, Programmer, Animator] |
 | **LooneyLuvs** | [Artist, Programmer], creator of the SilakRaya logo |
 | **Waldo** | [Programmer, Writer] |
+2 more!
 
 ## 💖 Sponsor Us
 
